@@ -1,0 +1,18 @@
+<div class="container">
+    <h1>LISTA DE TAREFAS</h1>
+
+    <div class="formulario">
+        <input type="text" placeholder="Digite uma nova tarefa" [(ngModel)]="novaTarefa"
+        (keyup.enter)="adicionarTarefa()"/>
+
+        <button (click)="adicionarTarefa()">Adicionar</button>
+    </div>
+
+    <ul>
+        <li *ngFor="let tarefa of tarefas; let i = index">
+            {{tarefa}}
+            <button class="remover"(click)="removerTarefa(i)">Remover</button>
+
+        </li>
+    </ul>
+</div>

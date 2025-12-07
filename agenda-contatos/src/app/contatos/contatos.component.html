@@ -1,0 +1,37 @@
+<div class="container">
+    <h1>📞Agenda de Contatos</h1>
+
+    <div class="form">
+        <input type="text" 
+        placeholder="Nome: " 
+        [(ngModel)]="novoNome"/>
+
+
+        <input type="text" 
+        placeholder="Telefone: " 
+        [(ngModel)]="novoTelefone"
+        (keyup.enter)="adicionarContato()"/>
+
+        <button (click)="adicionarContato()"> Adicionar </button>
+    </div>
+
+    <ul>
+        <!--*ngFor → É a diretiva estrutural do Angular usada para iterar sobre listas. 
+        let c of contatos → Para cada elemento da lista contatos, 
+        cria uma variável local chamada c que representa o item atual.
+        let i = index → Cria uma variável i que guarda o índice do item atual (começa em 0).-->
+        <li *ngFor="let c of contatos; let i = index">
+            <div>
+                <strong>{{c.nome }}</strong>
+                <span>{{c.telefone }}</span>
+            </div>
+
+            <button class="remover" (click)="removerContato(i)">Remover</button>
+        </li>
+    </ul>
+    <p class="vazio" *ngIf="contatos.length === 0">
+        Nenhum contato cadastrado!
+    </p>
+</div>
+
+
